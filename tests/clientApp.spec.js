@@ -31,7 +31,7 @@ test('Client App Login', async ({page})=>
     await expect(boolVisible).toBeTruthy();
     await page.locator("text=Checkout").click();
     await page.locator("//input[@placeholder='Select Country']").pressSequentially("ind",{delay:150});
-
+//
     const selectCountryDD = page.locator(".ta-results");
     await selectCountryDD.waitFor();
     const countDD = await selectCountryDD.locator("button").count();    
