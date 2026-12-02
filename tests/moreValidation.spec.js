@@ -31,7 +31,7 @@ test("Screeeshot and visual comparision", async ({ page }) => {
     await expect(page.locator("#displayed-text")).toBeHidden();
 })
 
-test.only("Visual screenshot comparision",async({page})=>
+test("Visual screenshot comparision",async({page})=>
 {
  await page.goto("https://www.google.com/");
  expect(await page.screenshot()).toMatchSnapshot('googlelanding.png')

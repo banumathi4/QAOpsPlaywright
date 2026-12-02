@@ -62,7 +62,7 @@ test('Block The Images', async ({ page }) => {
 
 })
 
-test.only('Get all the Request URL and Response status codes', async ({ browser }) => {
+test('Get all the Request URL and Response status codes', async ({ browser }) => {
 
     // BroswerInitalization
     const context = await browser.newContext();
