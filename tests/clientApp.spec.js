@@ -7,8 +7,8 @@ test('Client App Login', async ({page})=>
     
     const products = page.locator(".card-body");
     await page.goto("https://rahulshettyacademy.com/client");
-    await page.locator("#userEmail").fill(dataSet.username);
-    await page.locator("#userPassword").fill(dataSet.password);
+    await page.locator("#userEmail").fill(dataSet[0].username);
+    await page.locator("#userPassword").fill(dataSet[0].password);
     await page.locator("#login").click();
     await page.waitForLoadState('networkidle');
     await page.locator(".card-body b").first().waitFor();
@@ -18,7 +18,7 @@ test('Client App Login', async ({page})=>
     const count = await products.count();
     for(let i=0; i<count ; ++i)
     {
-        if(await products.nth(i).locator("b").textContent() === dataSet.productName)
+        if(await products.nth(i).locator("b").textContent() === dataSet[0].productName)
         {
             //add to cart
             await products.nth(i).locator("text= Add To Cart").click();
@@ -27,11 +27,11 @@ test('Client App Login', async ({page})=>
     }
     await page.locator("[routerlink*='cart']").click();
     await page.locator("div li").first().waitFor();
-    const boolVisible = page.locator(`h3:has-text('${dataSet.productName}')`).isVisible();
-    expect(boolVisible).toBeTruthy();
+    const boolVisible = page.locator(`h3:has-text('${dataSet[0].productName}')`).isVisible();
+    await expect(boolVisible).toBeTruthy();
     await page.locator("text=Checkout").click();
     await page.locator("//input[@placeholder='Select Country']").pressSequentially("ind",{delay:150});
-
+//
     const selectCountryDD = page.locator(".ta-results");
     await selectCountryDD.waitFor();
     const countDD = await selectCountryDD.locator("button").count();    
